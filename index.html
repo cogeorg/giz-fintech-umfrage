@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ihre Ziele für den Kurs · FinTech in der internationalen Zusammenarbeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: blue FS header band, then a single reading column of question cards; results replace nothing, they open below. */
+:root{
+  --fs-blue:#002EFF;      /* FS primary (from course slides) */
+  --fs-navy:#002D49;      /* deep text / dark surfaces */
+  --fs-cyan:#A0FFFF;      /* highlight */
+  --fs-orange:#FBAE40;    /* secondary accent */
+  --bg:#F4F6FB;           /* blue-biased neutral */
+  --card:#FFFFFF;
+  --line:#DCE2EE;
+  --muted:#5A6A80;
+  --font:"Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fs-navy);font-family:var(--font);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+header.band{background:var(--fs-blue);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:34px;position:relative;overflow:hidden}
+header.band::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(160,255,255,.35);box-shadow:0 0 0 40px rgba(160,255,255,.06),0 0 0 80px rgba(160,255,255,.04)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.logo{height:56px;width:auto;display:block}
+.event{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--fs-cyan);font-weight:600}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-top:30px;position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.hero p{margin:0;max-width:52ch;color:#E6ECFF}
+.qrbox{background:#fff;border-radius:10px;padding:10px;text-align:center;color:var(--fs-navy);cursor:zoom-in;border:0;font:inherit}
+.qrbox #qr{width:132px;height:132px}
+.qrbox #qr img,.qrbox #qr canvas{width:132px!important;height:132px!important}
+.qrbox span{display:block;font-size:12px;font-weight:600;margin-top:6px}
+@media (max-width:600px){.hero{grid-template-columns:1fr}.qrbox{display:none}.logo{height:44px}}
+
+main{padding-block:28px 60px}
+.intro{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:20px}
+.intro b{color:var(--fs-navy)}
+fieldset{border:0;margin:0 0 22px;padding:24px;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+legend{float:left;width:100%;padding:0;margin-bottom:4px;font-size:21px;font-weight:700;line-height:1.25;text-wrap:balance}
+.hint{clear:both;font-size:14px;color:var(--muted);margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#9DB0FF}
+.opt input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:2px solid #9AA8BF;border-radius:5px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.opt input[type=radio]{border-radius:50%}
+.opt input::after{content:"";width:12px;height:12px;transform:scale(0);transition:transform .12s;background:#fff;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+.opt input[type=radio]::after{clip-path:none;border-radius:50%;width:10px;height:10px}
+.opt input:checked{background:var(--fs-blue);border-color:var(--fs-blue)}
+.opt input:checked::after{transform:scale(1)}
+.opt input:focus-visible{outline:3px solid var(--fs-orange);outline-offset:2px}
+.opt:has(input:checked){border-color:var(--fs-blue);background:#EEF2FF}
+.opt small{display:block;color:var(--muted);font-size:14px}
+.scale{grid-template-columns:repeat(4,1fr)}
+.scale .opt{flex-direction:column;align-items:flex-start}
+@media (max-width:600px){.scale{grid-template-columns:1fr 1fr}}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;font:inherit;color:inherit;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--fs-orange);outline-offset:1px;border-color:var(--fs-blue)}
+.count{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button.btn{font:inherit;font-weight:700;font-size:17px;border-radius:999px;padding:14px 26px;cursor:pointer;border:2px solid var(--fs-blue);transition:background .15s,color .15s}
+.btn.primary{background:var(--fs-blue);color:#fff}
+.btn.primary:hover{background:#0024C7;border-color:#0024C7}
+.btn.ghost{background:transparent;color:var(--fs-blue)}
+.btn.ghost:hover{background:#E6ECFF}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--fs-orange);outline-offset:2px}
+.msg{font-size:15px;font-weight:600;min-height:1.5em}
+.msg.err{color:#B3261E}
+
+.thanks{background:var(--fs-navy);color:#fff;border-radius:12px;padding:26px;margin-bottom:22px}
+.thanks h2{margin:0 0 6px;font-size:24px}
+.thanks p{margin:0 0 16px;color:#CFE0EC}
+.thanks .btn.ghost{color:var(--fs-cyan);border-color:var(--fs-cyan)}
+.thanks .btn.ghost:hover{background:rgba(160,255,255,.1)}
+
+#results{margin-top:34px}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.res-head h2{margin:0;font-size:26px}
+.live{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.live i{width:9px;height:9px;border-radius:50%;background:#9AA8BF}
+.live.on i{background:#16A34A;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+@media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
+.total{font-size:15px;color:var(--muted);margin:0 0 18px}
+.total b{color:var(--fs-navy);font-size:22px;font-variant-numeric:tabular-nums}
+.rq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px}
+.rq h3{margin:0 0 14px;font-size:18px;line-height:1.3}
+.bar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:12px}
+.bar .lbl{font-size:15px;min-width:0}
+.bar .val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .val span{color:var(--muted);font-weight:500}
+.track{grid-column:1/-1;height:12px;background:#E9EDF5;border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--fs-blue);border-radius:6px;transition:width .5s ease}
+.bar.top1 .fill{background:linear-gradient(90deg,var(--fs-blue),#3D63FF)}
+.rq.knowledge .fill{background:var(--fs-orange)}
+.comments{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.comments li{background:#F1F4FA;border-radius:8px;padding:10px 14px;font-size:15px;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:15px}
+
+footer{font-size:13px;color:var(--muted);padding-bottom:30px}
+footer a{color:var(--fs-blue)}
+
+/* QR overlay for projecting */
+.overlay{position:fixed;inset:0;background:rgba(0,45,73,.92);display:grid;place-items:center;z-index:50;padding:24px;cursor:zoom-out}
+.overlay .card{background:#fff;border-radius:16px;padding:28px;text-align:center;max-width:92vw}
+.overlay #qrBig{width:min(70vmin,520px);height:min(70vmin,520px);margin:0 auto}
+.overlay #qrBig img,.overlay #qrBig canvas{width:100%!important;height:100%!important}
+.overlay p{margin:14px 0 0;font-size:clamp(16px,2.4vw,24px);font-weight:700;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="assets/fs-c4de-logo-white.png" alt="Frankfurt School – Centre for Digital Economics">
+      <div class="event">GIZ Eschborn · 7.–8. Dezember 2026</div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Was möchten Sie aus diesem Kurs mitnehmen?</h1>
+        <p>Financial Technology in International Cooperation. Drei kurze Fragen, anonym, ohne Anmeldung. Die Ergebnisse besprechen wir gemeinsam.</p>
+      </div>
+      <button class="qrbox" id="qrOpen" type="button" aria-label="QR-Code groß anzeigen">
+        <div id="qr"></div>
+        <span>Scannen &amp; mitmachen</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="thanks" class="thanks" hidden>
+    <h2>Vielen Dank!</h2>
+    <p>Ihre Antworten sind angekommen. Sie können sich jetzt die Ergebnisse aller Teilnehmenden ansehen.</p>
+    <div class="actions">
+      <button class="btn primary" type="button" id="thanksResults">Ergebnisse anzeigen</button>
+      <button class="btn ghost" type="button" id="again">Noch einmal ausfüllen</button>
+    </div>
+  </div>
+
+  <form id="survey" novalidate>
+    <div class="intro"><span><b>Mehrfachauswahl</b> ist bei Frage 1 und 2 ausdrücklich erwünscht.</span><span>Dauer: ca. 2 Minuten</span></div>
+
+    <fieldset>
+      <legend>1. Welche Ziele verfolgen Sie mit diesem Kurs?</legend>
+      <p class="hint">Wählen Sie alles, was für Sie zutrifft.</p>
+      <div class="opts" id="q-goals"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Wie blicken Sie derzeit auf FinTech in der internationalen Zusammenarbeit?</legend>
+      <p class="hint">Wählen Sie die Aussagen, die Ihrer Sicht am nächsten kommen.</p>
+      <div class="opts" id="q-views"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Wie schätzen Sie Ihr Vorwissen zu FinTech, Krypto und digitalem Zentralbankgeld ein?</legend>
+      <p class="hint">Eine Antwort.</p>
+      <div class="opts scale" id="q-level"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Was wäre für Sie ein voller Erfolg dieser zwei Tage? <span style="font-weight:500;color:var(--muted);font-size:16px">(optional)</span></legend>
+      <p class="hint">Ein Satz genügt. Wird anonym in den Ergebnissen angezeigt.</p>
+      <textarea id="comment" maxlength="240" placeholder="z. B. „Ich kann einschätzen, ob ein CBDC-Projekt in meinem Partnerland sinnvoll ist.“"></textarea>
+      <div class="count"><span id="cc">0</span>/240</div>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn primary" type="submit" id="submit">Antworten absenden</button>
+      <button class="btn ghost" type="button" id="showResults">Ergebnisse live anzeigen</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </form>
+
+  <section id="results" hidden aria-live="polite">
+    <div class="res-head">
+      <h2>Ergebnisse</h2>
+      <div class="live" id="live"><i></i><span id="liveTxt">verbinde …</span></div>
+    </div>
+    <p class="total"><b id="total">0</b> Rückmeldungen bisher</p>
+    <div id="resBody"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Frankfurt School of Finance &amp; Management · Centre for Digital Economics · Anonyme Umfrage, es werden keine personenbezogenen Daten erhoben. · <span id="urlTxt"></span>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card">
+    <div id="qrBig"></div>
+    <p id="bigUrl"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var TOPIC = "fsgiz-8cb3ed3a9d087446";
+  var NTFY = "https://ntfy.sh/" + TOPIC;
+
+  var Q = {
+    goals: {type:"checkbox", title:"Ziele für den Kurs", opts:[
+      ["basics","Technische Grundlagen verstehen","Wie funktionieren Blockchain, Kryptowährungen und digitale Zahlungen?"],
+      ["cbdc","Digitales Zentralbankgeld (CBDC) einordnen","Chancen, Risiken und Designfragen für Partnerländer"],
+      ["inclusion","Finanzielle Inklusion durch digitale Zahlungssysteme","z. B. UPI in Indien, Bakong in Kambodscha"],
+      ["cases","Aus Länderbeispielen lernen","Bahamas, Kambodscha, China, Indien, Nigeria"],
+      ["ai","KI und Machine Learning im Finanzsektor verstehen",""],
+      ["hype","Hype von Substanz unterscheiden","Was lernen wir aus Krypto-Crashs wie Terra/Luna?"],
+      ["regulation","Regulierung, Aufsicht und Finanzstabilität","Risiken für Verbraucher und Finanzsystem bewerten"],
+      ["advice","Partner fundierter beraten","Zentralbanken, Ministerien, Aufsichtsbehörden"],
+      ["projects","Ideen für eigene Projekte und Vorhaben entwickeln",""],
+      ["language","Auf Augenhöhe mit Tech-Anbietern sprechen","Begriffe und Konzepte sicher verwenden"],
+      ["network","Austausch mit Kolleginnen und Kollegen",""]
+    ]},
+    views: {type:"checkbox", title:"Aktueller Blick auf FinTech in der IZ", opts:[
+      ["chance","Große Chance für finanzielle Inklusion und Entwicklung",""],
+      ["overhyped","Vielversprechend, aber oft überschätzt",""],
+      ["risks","Ich sehe vor allem Risiken","Verbraucherschutz, Finanzstabilität, Datenschutz, Geldwäsche"],
+      ["institutions","Technik ist zweitrangig, entscheidend sind Regulierung und Institutionen",""],
+      ["bigtech","Abhängigkeit von großen Tech-Plattformen und ausländischen Anbietern beunruhigt mich",""],
+      ["notyet","Wichtig, aber in meiner täglichen Arbeit bisher kaum relevant",""],
+      ["curious","Ich bin neugierig, habe aber noch kein klares Bild",""]
+    ]},
+    level: {type:"radio", title:"Vorwissen", opts:[
+      ["1","Einsteiger:in","kaum Berührungspunkte"],
+      ["2","Grundkenntnisse","Begriffe sind mir vertraut"],
+      ["3","Fortgeschritten","beruflich damit befasst"],
+      ["4","Expert:in","vertiefte Erfahrung"]
+    ]}
+  };
+
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  // Build form
+  Object.keys(Q).forEach(function(k){
+    var box=document.getElementById("q-"+k);
+    Q[k].opts.forEach(function(o){
+      var lab=el("label","opt"); var inp=document.createElement("input");
+      inp.type=Q[k].type; inp.name=k; inp.value=o[0]; inp.id=k+"-"+o[0];
+      var txt=el("div"); txt.appendChild(el("span",null,o[1])); if(o[2]) txt.appendChild(el("small",null,o[2]));
+      lab.appendChild(inp); lab.appendChild(txt); box.appendChild(lab);
+    });
+  });
+
+  // QR code
+  var url = location.href.split("#")[0].split("?")[0];
+  document.getElementById("urlTxt").textContent = url;
+  document.getElementById("bigUrl").textContent = url.replace(/^https?:\/\//,"");
+  var bigMade=false;
+  function makeQR(id,size){
+    if(typeof QRCode==="undefined"){ document.getElementById(id).textContent=url; return; }
+    new QRCode(document.getElementById(id),{text:url,width:size,height:size,colorDark:"#002D49",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  }
+  makeQR("qr",264);
+  var ov=document.getElementById("overlay");
+  document.getElementById("qrOpen").addEventListener("click",function(){ if(!bigMade){makeQR("qrBig",1024);bigMade=true;} ov.hidden=false; });
+  ov.addEventListener("click",function(){ ov.hidden=true; });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") ov.hidden=true; });
+
+  // Comment counter
+  var ta=document.getElementById("comment");
+  ta.addEventListener("input",function(){ document.getElementById("cc").textContent=ta.value.length; });
+
+  // Submit
+  var form=document.getElementById("survey"), msg=document.getElementById("msg"), sb=document.getElementById("submit");
+  function picked(name){ return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value;}); }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var ballot={v:1,goals:picked("goals"),views:picked("views"),level:picked("level")[0]||null,c:ta.value.trim().slice(0,240)};
+    if(!ballot.goals.length && !ballot.views.length && !ballot.level && !ballot.c){
+      msg.className="msg err"; msg.textContent="Bitte wählen Sie mindestens eine Antwort aus."; return;
+    }
+    sb.disabled=true; msg.className="msg"; msg.textContent="Wird gesendet …";
+    send(JSON.stringify(ballot),0);
+  });
+  function send(body,attempt){
+    fetch(NTFY,{method:"POST",body:body}).then(function(r){
+      if(r.status===429 && attempt<6){ setTimeout(function(){send(body,attempt+1);},2000*(attempt+1)); return null; }
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(m){
+      if(!m) return;
+      ingest(m);
+      sb.disabled=false; msg.textContent="";
+      form.hidden=true; document.getElementById("thanks").hidden=false;
+      form.reset(); document.getElementById("cc").textContent="0";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }).catch(function(){
+      if(attempt<3){ setTimeout(function(){send(body,attempt+1);},1500*(attempt+1)); return; }
+      sb.disabled=false; msg.className="msg err";
+      msg.textContent="Senden hat nicht geklappt. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.";
+    });
+  }
+  document.getElementById("again").addEventListener("click",function(){
+    document.getElementById("thanks").hidden=true; form.hidden=false;
+  });
+
+  // Results
+  var seen={}, ballots=[], started=false;
+  function valid(set,arr){ var ok={}; Q[set].opts.forEach(function(o){ok[o[0]]=1;}); return (Array.isArray(arr)?arr:[]).filter(function(x,i,a){return ok[x]&&a.indexOf(x)===i;}); }
+  function ingest(m){
+    if(!m || m.event!=="message" || !m.id || seen[m.id]) return;
+    var b; try{ b=JSON.parse(m.message); }catch(_){ return; }
+    if(!b || b.v!==1) return;
+    seen[m.id]=1;
+    ballots.push({goals:valid("goals",b.goals),views:valid("views",b.views),level:valid("level",[b.level])[0]||null,c:typeof b.c==="string"?b.c.slice(0,240):"",t:m.time||0});
+    if(started) schedule();
+  }
+  var rt=null; function schedule(){ if(!rt) rt=setTimeout(function(){rt=null;render();},150); }
+
+  function render(){
+    var body=document.getElementById("resBody"); body.textContent="";
+    document.getElementById("total").textContent=ballots.length;
+    renderQ(body,"goals","1. Ziele für den Kurs",true,"");
+    renderQ(body,"views","2. Blick auf FinTech in der internationalen Zusammenarbeit",true,"");
+    renderQ(body,"level","3. Vorwissen",false," knowledge");
+    var c=el("div","rq"); c.appendChild(el("h3",null,"4. Was wäre ein voller Erfolg?"));
+    var list=ballots.filter(function(b){return b.c;}).sort(function(a,b){return b.t-a.t;});
+    if(!list.length){ c.appendChild(el("p","empty","Noch keine Kommentare.")); }
+    else { var ul=el("ul","comments"); list.forEach(function(b){ ul.appendChild(el("li",null,b.c)); }); c.appendChild(ul); }
+    body.appendChild(c);
+  }
+  function renderQ(body,key,title,sort,extra){
+    var box=el("div","rq"+extra); box.appendChild(el("h3",null,title));
+    var counts={}; Q[key].opts.forEach(function(o){counts[o[0]]=0;});
+    var answered=0;
+    ballots.forEach(function(b){
+      var arr=key==="level"?(b.level?[b.level]:[]):b[key];
+      if(arr.length) answered++;
+      arr.forEach(function(x){counts[x]++;});
+    });
+    var rows=Q[key].opts.map(function(o){return {id:o[0],label:o[1],n:counts[o[0]]};});
+    if(sort) rows.sort(function(a,b){return b.n-a.n;});
+    var max=Math.max.apply(null,rows.map(function(r){return r.n;}).concat([1]));
+    rows.forEach(function(r,i){
+      var row=el("div","bar"+(sort&&i===0&&r.n>0?" top1":""));
+      row.appendChild(el("div","lbl",r.label));
+      var pct=answered?Math.round(100*r.n/answered):0;
+      var v=el("div","val",String(r.n)); v.appendChild(el("span",null," · "+pct+" %")); row.appendChild(v);
+      var tr=el("div","track"), f=el("div","fill"); f.style.width=(100*r.n/max)+"%"; tr.appendChild(f); row.appendChild(tr);
+      box.appendChild(row);
+    });
+    if(key!=="level") box.appendChild(el("p","empty","Prozent bezogen auf alle, die diese Frage beantwortet haben (Mehrfachnennung möglich)."));
+    body.appendChild(box);
+  }
+
+  function setLive(on,txt){ var l=document.getElementById("live"); l.className="live"+(on?" on":""); document.getElementById("liveTxt").textContent=txt; }
+
+  function loadArchive(){
+    return fetch("archive.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():[];}).then(function(arr){
+      (Array.isArray(arr)?arr:[]).forEach(function(m){ ingest(Object.assign({event:"message"},m)); });
+    }).catch(function(){});
+  }
+  function pollNtfy(){
+    return fetch(NTFY+"/json?poll=1&since=all",{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+      t.split("\n").forEach(function(line){ if(line.trim()){ try{ ingest(JSON.parse(line)); }catch(_){} } });
+    }).catch(function(){});
+  }
+  var es=null, pollTimer=null;
+  function subscribe(){
+    if(typeof EventSource==="undefined"){ fallback(); return; }
+    es=new EventSource(NTFY+"/sse");
+    es.onopen=function(){ setLive(true,"live"); if(pollTimer){clearInterval(pollTimer);pollTimer=null;} };
+    es.onmessage=function(ev){ try{ ingest(JSON.parse(ev.data)); }catch(_){} };
+    es.onerror=function(){ setLive(false,"Verbindung wird wiederhergestellt …"); fallback(); };
+  }
+  function fallback(){ if(!pollTimer) pollTimer=setInterval(function(){ pollNtfy(); },15000); }
+
+  function openResults(){
+    var sec=document.getElementById("results"); sec.hidden=false;
+    if(!started){
+      started=true; render();
+      Promise.all([loadArchive(),pollNtfy()]).then(function(){ render(); subscribe(); });
+    }
+    sec.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.getElementById("showResults").addEventListener("click",openResults);
+  document.getElementById("thanksResults").addEventListener("click",openResults);
+  if(location.hash==="#ergebnisse") openResults();
+})();
+</script>
+</body>
+</html>
